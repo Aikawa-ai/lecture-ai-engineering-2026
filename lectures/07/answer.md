@@ -63,19 +63,20 @@
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-2026-12-14T00:31:43.289000+00:00 2026/12/14/[$LATEST]6b4805ce7ec945f98a0e2d1102b8bbd7 Using model: us.amazon.nova-lite-v1:0
-2026-12-14T00:31:44.775000+00:00 2026/12/14/[$LATEST]6b4805ce7ec945f98a0e2d1102b8bbd7 Bedrock response: {"output": {"message": {"content": [{"text": "日本の首都は東京です。東京は日本の政治、経済、文化の中心地であり、政府の機関や皇居など、多くの重要施設が集まっています。東京は世界有数の大都市圏でもあり、多様な文化や生活様式が共存しています。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 7, "outputTokens": 61, "totalTokens": 68, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
-2026-12-14T00:31:44.791000+00:00 2026/12/14/[$LATEST]6b4805ce7ec945f98a0e2d1102b8bbd7 REPORT RequestId: cb78a63a-a89e-485d-9e0b-f99744f81359	Duration: 3384.49 ms	Billed Duration: 3775 ms	Memory Size: 128 MB	Max Memory Used: 90 MB	Init Duration: 389.68 ms
+2026-12-14T03:19:03.325000+00:00 2026/12/14/[$LATEST]006d90d6828044129bec1cba4fd589d9 Using model: us.amazon.nova-lite-v1:0
+2026-12-14T03:19:04.472000+00:00 2026/12/14/[$LATEST]006d90d6828044129bec1cba4fd589d9 Bedrock response: {"output": {"message": {"content": [{"text": "Terraformは、AWSやAzureなどのクラウドサービスを使って、データセンターやネットワークを簡単に作る・管理するツールです。プログラミング言語を使って、インフラを自動的に管理できるので、効率的に作業できます。例えば、ボタン一つでサーバーを増やしたり、削除したりすることができます。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 19, "outputTokens": 68, "totalTokens": 87, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-14T03:19:04.485000+00:00 2026/12/14/[$LATEST]006d90d6828044129bec1cba4fd589d9 REPORT RequestId: 0f4ae897-414b-4279-adb2-1112bcb2035f    Duration: 3314.69 ms    Billed Duration: 3763 ms        Memory Size: 128 MB     Max Memory Used: 90 MB  Init Duration: 447.75 ms
 ```
 
-- 気づき・疑問：ログイン前でも画面は開けたが、API に直接質問を送ると 401 が返った。ログイン後に「日本の首都はどこですか？」と送ると「日本の首都は東京です」と回答が届いた。画面を開けるかどうかと、質問を送れるかどうかは別々に確認する必要がある。
-- AI ツールの利用範囲：AWS のログインとアプリの初回ログインは自分で行い、環境設定、デプロイ、テスト送信、ログの確認と記録には Codex を利用した。
+- 気づき・疑問：AIへの質問で「Terraformとは何ですか？中学生にもわかるように100文字以内で説明してください。」と、文字数の条件を加えて質問を送ると、回答文字数は100文字を大きく超えており、145文字でした。なぜ文字数制限が守られなかったのか疑問に思います。
+
+- AI ツールの利用範囲：初回の環境構築とデプロイにはCodexを利用しました。その後、各コマンドの意味や不明点をAIに質問しながら、自分自身でビルド、Terraformの初期化・変更計画の確認・適用、チャットの動作確認、Lambdaのログ取得を行い、結果を記録しました。
 
 ## 宿題
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
+- どこまで進んだか：基礎
 - やったこと：
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
 - AI ツールを使った箇所と、自分で確かめた範囲：
